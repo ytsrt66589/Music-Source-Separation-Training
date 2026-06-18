@@ -1,0 +1,40 @@
+# ============================================================
+# Music Source Separation Training — BS-RoFormer subset
+# Derived from pyproject.toml: base + bs_roformer + train + validation
+#
+# Setup with conda:
+#   conda create -n msst python=3.10 -y
+#   conda activate msst
+#   pip install -r requirements.txt
+# ============================================================
+
+# --- Core / base (always needed) ---
+PyYAML
+librosa
+matplotlib
+ml-collections
+numpy>=2.0.0
+omegaconf
+pandas
+requests
+soundfile
+torch>=2.0.1
+torchaudio
+tqdm
+
+# --- BS-RoFormer / Mel-Band RoFormer architecture ---
+beartype
+einops
+packaging
+rotary-embedding-torch
+
+# --- Training: loss functions, augmentation, logging ---
+audiomentations
+auraloss
+pedalboard
+torch-log-wmse>=0.3.1
+wandb
+
+# --- Optional (uncomment if you use these) ---
+# torch-l1-snr>=0.1.2   # only if you select an l1_snr* loss in --loss
+# PoPE-pytorch          # only if you use PoPE positional embeddings instead of rotary
